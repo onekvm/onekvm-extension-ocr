@@ -1,0 +1,17 @@
+.onekvm-ocr { display: flex; flex-direction: column; gap: 12px; min-width: 0; outline: none; }
+.onekvm-ocr .ocr-note { color: var(--ocr-muted); font-size: 12px; margin: 0; line-height: 1.6; }
+.onekvm-ocr .ocr-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.onekvm-ocr .ocr-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.onekvm-ocr .ocr-result { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.onekvm-ocr .ocr-result label { font-size: 13px; font-weight: 500; }
+.onekvm-ocr .ocr-privacy { padding-top: 4px; border-top: 1px solid var(--ocr-border); }
+.ocr-screen { position: absolute; z-index: 3; container-type: size; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: auto; outline: none; }
+.ocr-screen .ocr-preview { position: relative; width: min(100cqw, calc(100cqh * var(--ocr-aspect))); max-width: 100%; aspect-ratio: var(--ocr-aspect); overflow: hidden; cursor: crosshair; touch-action: none; user-select: none; line-height: 0; }
+.ocr-screen .ocr-preview:focus-visible { outline: 2px solid var(--ocr-primary); outline-offset: -2px; }
+.ocr-screen .ocr-preview img { display: block; width: 100%; height: auto; pointer-events: none; }
+.ocr-screen .ocr-selection { position: absolute; pointer-events: none; outline: 2px solid var(--ocr-primary); box-shadow: 0 0 0 100vmax rgb(0 0 0 / 55%); }
+.ocr-screen-controls { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); padding: 8px 12px; border: 1px solid var(--ocr-border); border-radius: var(--radius-large, 8px); background: var(--ocr-panel); box-shadow: var(--onekvm-shadow-panel); font-size: 13px; }
+.ocr-screen-controls > span { min-width: 0; line-height: 1.5; }
+.ocr-screen-controls .n-button { flex-shrink: 0; }
+@media (max-width: 600px) { .ocr-screen-controls { width: max-content; flex-wrap: wrap; gap: 8px; } .ocr-screen-controls > span { flex-basis: 100%; } }
+@media (pointer: coarse) { .ocr-screen-controls .n-button { min-height: 44px; } }

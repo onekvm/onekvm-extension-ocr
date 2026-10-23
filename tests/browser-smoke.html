@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><canvas id="fixture" width="1200" height="550"></canvas><pre id="result">running</pre>
+<script type="module">
+import { createOCREngine } from '/web/src/ocr-engine.ts';
+const c=document.querySelector('canvas'),x=c.getContext('2d');
+x.fillStyle='white';x.fillRect(0,0,c.width,c.height);x.fillStyle='black';x.font='42px "Noto Sans CJK SC", sans-serif';
+['中文识别测试 English OCR 12345','繁體中文辨識 OneKVM','中 7 A','const x = (a + 1);'].forEach((s,i)=>x.fillText(s,35,70+i*100));
+x.strokeStyle='black';x.lineWidth=3;
+for(let i=0;i<4;i++){
+ const cx=80+i*130;x.beginPath();x.arc(cx,480,26,0,Math.PI*2);x.stroke();x.beginPath();
+ if(i===0){x.moveTo(cx,445);x.lineTo(cx,480)}
+ else if(i===1){x.moveTo(cx-18,462);x.lineTo(cx+18,498)}
+ else if(i===2){x.moveTo(cx,458);x.lineTo(cx-20,480);x.lineTo(cx,500)}
+ else{x.moveTo(cx-16,480);x.lineTo(cx+16,480)}
+ x.stroke();
+}
+const blob=await new Promise(r=>c.toBlob(r));
+const engine=createOCREngine(p=>'/web/dist/'+p.replace(/^web\//,'')+(p.endsWith('paddle-worker.js')?'?worker_file&type=classic&v='+Date.now():''),(s,p)=>{document.querySelector('#result').textContent=s+' '+p});
+try {
+ window.ocrText=await engine.recognize(blob);
+ window.ocrIcons=await engine.recognize(blob,{left:0,top:430,width:600,height:100});
+ const compact=window.ocrText.replace(/\s/g,'');
+ window.ocrPass=compact.includes('中文识别测试EnglishOCR12345') && compact.includes('繁體中文辨識') && /中[7７]A/.test(compact) && window.ocrText.includes('const x = (a + 1);') && window.ocrIcons==='';
+ document.querySelector('#result').textContent=JSON.stringify({pass:window.ocrPass,text:window.ocrText,icons:window.ocrIcons},null,2);
+} catch(e){window.ocrError=String(e);document.querySelector('#result').textContent=String(e)}finally{engine.stop()}
+</script>

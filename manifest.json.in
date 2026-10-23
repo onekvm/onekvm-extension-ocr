@@ -1,0 +1,40 @@
+{
+  "manifest_version": 1,
+  "id": "ocr",
+  "i18n": {
+    "default": { "name": "Screen OCR", "description": "Recognize Chinese and English text from the remote screen in your browser." },
+    "zh": { "name": "画面文字识别", "description": "在浏览器本地识别被控机画面中的中英文。" },
+    "zh-TW": { "name": "畫面文字辨識", "description": "在瀏覽器本機辨識被控電腦畫面中的中英文。" }
+  },
+  "version": "@VERSION@",
+  "api_version": 2,
+  "architecture": "@ARCH@",
+  "kind": "service",
+  "author": "OneKVM",
+  "entrypoint": "bin/onekvm-ocr",
+  "permissions": [],
+  "capabilities": [],
+  "default_enabled": true,
+  "icon": { "source": "lucide", "name": "scan-text" },
+  "toolbox": {
+    "items": [{
+      "id": "ocr", "title": "Screen OCR", "subtitle": "Chinese and English text recognition",
+      "i18n": {
+        "zh": { "title": "画面文字识别", "subtitle": "识别中英文并复制" },
+        "zh-TW": { "title": "畫面文字辨識", "subtitle": "辨識中英文並複製" }
+      },
+      "icon": { "source": "lucide", "name": "scan-text" }, "order": 30,
+      "presentation": "window", "size": { "width": 480, "height": 420 },
+      "view": { "renderer": "vue", "entrypoint": "web/ocr-tool.js" }
+    }]
+  },
+  "settings_schema": {
+    "type": "object", "additionalProperties": false, "required": ["service_enabled"],
+    "properties": {
+      "service_enabled": { "type": "boolean", "title": "Background service", "default": false, "readOnly": true,
+        "i18n": { "default": "Background service", "zh": "后台服务", "zh-TW": "背景服務" }
+      }
+    }
+  },
+  "secret_fields": []
+}

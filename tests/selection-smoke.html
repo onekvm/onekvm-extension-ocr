@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><div id="app"></div>
+<script type="module">
+import * as vue from 'vue';import * as naive from 'naive-ui';
+let definition;
+window.OneKVMPluginUI={v1:{vue:Object.fromEntries(["computed", "createBlock", "createCommentVNode", "createElementBlock", "createElementVNode", "createTextVNode", "createVNode", "defineComponent", "Fragment", "h", "inject", "isRef", "markRaw", "mergeProps", "nextTick", "normalizeClass", "normalizeStyle", "onBeforeUnmount", "onMounted", "openBlock", "provide", "reactive", "ref", "renderList", "resolveComponent", "shallowRef", "Teleport", "toDisplayString", "unref", "watch", "withCtx", "withDirectives", "withKeys", "withModifiers", "vModelCheckbox", "vModelSelect", "vModelText", "Transition"].map(k=>[k,vue[k]])),naive,toolbox:{register:(id,tool,d)=>definition=d},i18n:{createTranslator:c=>(k)=>c.zh[k]}}};
+await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/web/dist/ocr-tool.js?v='+Date.now();s.onload=resolve;s.onerror=reject;document.head.append(s)});
+const style=document.createElement('style');style.textContent=definition.styles.join('\n');document.head.append(style);
+const c=document.createElement('canvas');c.width=1000;c.height=400;const x=c.getContext('2d');x.fillStyle='white';x.fillRect(0,0,1000,400);x.fillStyle='black';x.font='42px "Noto Sans CJK SC",sans-serif';x.fillText('中文识别测试 English OCR 12345',35,90);x.fillText('繁體中文辨識 OneKVM',35,190);
+const blob=await new Promise(r=>c.toBlob(r));
+const theme=vue.shallowRef(naive.darkTheme);window.setLight=()=>{theme.value=null;document.body.style.background='white'};
+const stage=document.createElement('main');stage.style.cssText='position:relative;width:100%;height:75vh;z-index:1';document.body.append(stage);
+const toolbar=document.createElement('button');toolbar.textContent='宿主工具栏';toolbar.style.cssText='position:fixed;top:0;right:0;z-index:10';document.body.append(toolbar);
+window.windowEvents=[];const host={assetURL:p=>'/web/dist/'+p.replace(/^web\//,'')+(p.endsWith('paddle-worker.js')?'?worker_file&type=classic&v='+Date.now():''),beginFrameSelection:async cancel=>{
+window.windowEvents.push('begin');document.querySelector('#app').style.visibility='hidden';
+return{frame:{blob,width:1000,height:400},target:stage,dispose(){window.windowEvents.push('dispose');document.querySelector('#app').style.visibility=''}}}};
+window.fixtureHost=host;window.previewApp=vue.createApp({setup:()=>()=>vue.h(naive.NConfigProvider,{theme:theme.value},{default:()=>vue.h(definition.component,{host})})});window.previewApp.mount('#app');
+document.body.style.cssText='margin:20px;background:#18181c;color:#eee;font:14px sans-serif';document.querySelector('#app').style.maxWidth='720px';
+</script>
