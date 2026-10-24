@@ -1,4 +1,5 @@
-import { copyFile, mkdir, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, writeFile, readFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { build } from 'esbuild'
 
 const root = new URL('../', import.meta.url)
@@ -19,6 +20,11 @@ for (const name of ['ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm']
 for (const name of ['ch_PP-OCRv4_det_infer.onnx', 'ch_PP-OCRv4_rec_infer.onnx', 'ppocr_keys_v1.txt']) {
   await copy(`node_modules/@gutenye/ocr-models/assets/${name}`, `ocr/models/${name}`)
 }
+const assets={}
+for(const name of ['paddle-worker.js','runtime/ort-wasm-simd-threaded.wasm','models/ch_PP-OCRv4_det_infer.onnx','models/ch_PP-OCRv4_rec_infer.onnx','models/ppocr_keys_v1.txt']) {
+  assets[name]=createHash('sha256').update(await readFile(new URL('web/dist/ocr/'+name,root))).digest('hex')
+}
+await writeFile(new URL('web/dist/ocr/assets.json',root),JSON.stringify({version:1,assets})+'\n')
 await copy('licenses/onnxruntime-MIT.txt', 'licenses/onnxruntime-web.txt')
 await copy('node_modules/@techstark/opencv-js/LICENSE', 'licenses/opencv.txt')
 await copy('LICENSE', 'licenses/onekvm-ocr.txt')

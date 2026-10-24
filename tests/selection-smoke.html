@@ -10,7 +10,7 @@ const blob=await new Promise(r=>c.toBlob(r));
 const theme=vue.shallowRef(naive.darkTheme);window.setLight=()=>{theme.value=null;document.body.style.background='white'};
 const stage=document.createElement('main');stage.style.cssText='position:relative;width:100%;height:75vh;z-index:1';document.body.append(stage);
 const toolbar=document.createElement('button');toolbar.textContent='宿主工具栏';toolbar.style.cssText='position:fixed;top:0;right:0;z-index:10';document.body.append(toolbar);
-window.windowEvents=[];const host={assetURL:p=>'/web/dist/'+p.replace(/^web\//,'')+(p.endsWith('paddle-worker.js')?'?worker_file&type=classic&v='+Date.now():''),beginFrameSelection:async cancel=>{
+window.windowEvents=[];const host={assetURL:p=>'/'+p.replace(/^web\//,''),beginFrameSelection:async cancel=>{
 window.windowEvents.push('begin');document.querySelector('#app').style.visibility='hidden';
 return{frame:{blob,width:1000,height:400},target:stage,dispose(){window.windowEvents.push('dispose');document.querySelector('#app').style.visibility=''}}}};
 window.fixtureHost=host;window.previewApp=vue.createApp({setup:()=>()=>vue.h(naive.NConfigProvider,{theme:theme.value},{default:()=>vue.h(definition.component,{host})})});window.previewApp.mount('#app');

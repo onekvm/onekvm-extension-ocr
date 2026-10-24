@@ -3,6 +3,7 @@ import { env, InferenceSession, Tensor } from 'onnxruntime-web/wasm'
 import cvModule from '@techstark/opencv-js'
 import { decodeCTC, formatLines, type TextLine } from './text-detection'
 import type { Crop } from './crop'
+import { readOCRAsset, type OCRAssets } from './ocr-cache.ts'
 
 // PP-OCRv4 ONNX models include normalization; their inputs are BGR in [0, 1].
 let cv: typeof cvModule
@@ -95,21 +96,24 @@ async function detect(canvas: OffscreenCanvas): Promise<TextLine[]> {
   } finally { binary.delete();contours.delete();hierarchy.delete();source.delete() }
 }
 
-scope.onmessage=async ({data:message}: MessageEvent<{ action: string; root?: string; image?: Uint8Array; rectangle?: Crop }>)=>{
+scope.onmessage=async ({data:message}: MessageEvent<{ action: string; root?: string; assets?: OCRAssets; image?: Uint8Array; rectangle?: Crop }>)=>{
   try {
     if(message.action==='load') {
       const root=message.root!
+      const assets=message.assets!
+      const read=(path: keyof OCRAssets)=>readOCRAsset(new URL(path,root).href,assets[path])
       report('loading models',0)
+      // Emscripten resolves import.meta.url; keep its small JS module at an HTTP
+      // URL and supply the large WASM binary directly from the verified cache.
       env.wasm.wasmPaths=root+'runtime/'
+      env.wasm.wasmBinary=await read('runtime/ort-wasm-simd-threaded.wasm')
       env.wasm.numThreads=1
       // Classic worker + bundled OpenCV; all inference stays off the UI thread.
       await new Promise<void>(resolve=>(cvModule as any).then((value: typeof cvModule)=>{ cv=value; resolve() }))
-      detection=await InferenceSession.create(root+'models/ch_PP-OCRv4_det_infer.onnx',{executionProviders:['wasm']})
+      detection=await InferenceSession.create(await read('models/ch_PP-OCRv4_det_infer.onnx'),{executionProviders:['wasm']})
       report('loading models',0.5)
-      recognition=await InferenceSession.create(root+'models/ch_PP-OCRv4_rec_infer.onnx',{executionProviders:['wasm']})
-      const response=await fetch(root+'models/ppocr_keys_v1.txt')
-      if(!response.ok) throw new Error('OCR_DICTIONARY_UNAVAILABLE')
-      dictionary=[...(await response.text()).split('\n'),' ']
+      recognition=await InferenceSession.create(await read('models/ch_PP-OCRv4_rec_infer.onnx'),{executionProviders:['wasm']})
+      dictionary=[...new TextDecoder().decode(await read('models/ppocr_keys_v1.txt')).split('\n'),' ']
       scope.postMessage({status:'resolve',data:null})
     } else if(message.action==='recognize') {
       const bitmap=await createImageBitmap(new Blob([message.image! as Uint8Array<ArrayBuffer>]))

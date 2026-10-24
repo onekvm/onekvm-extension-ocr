@@ -14,7 +14,7 @@ for(let i=0;i<4;i++){
  x.stroke();
 }
 const blob=await new Promise(r=>c.toBlob(r));
-const engine=createOCREngine(p=>'/web/dist/'+p.replace(/^web\//,'')+(p.endsWith('paddle-worker.js')?'?worker_file&type=classic&v='+Date.now():''),(s,p)=>{document.querySelector('#result').textContent=s+' '+p});
+const engine=createOCREngine(p=>'/'+p.replace(/^web\//,''),(s,p)=>{document.querySelector('#result').textContent=s+' '+p});
 try {
  window.ocrText=await engine.recognize(blob);
  window.ocrIcons=await engine.recognize(blob,{left:0,top:430,width:600,height:100});
