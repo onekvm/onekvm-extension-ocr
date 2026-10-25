@@ -2,7 +2,7 @@ SUMMARY = "Browser-local Chinese and English screen OCR extension for OneKVM"
 LICENSE = "GPL-3.0-only & Apache-2.0 & MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=1ebbd3e34237af26da5dc08a4e440464 \
                     file://licenses/Apache-2.0.txt;md5=3b83ef96387f14655fc854ddc3c6bd57"
-PR = "r0"
+PR = "r1"
 
 ONEKVM_COMPONENT_GIT_URI ??= "git://github.com/onekvm/onekvm-extension-ocr.git;protocol=https;branch=main"
 ONEKVM_COMPONENT_SRCREV ??= ""
