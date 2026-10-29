@@ -8,7 +8,7 @@ import OCRResult from './components/OCRResult.vue'
 import { t } from './i18n'
 
 const props = defineProps<{ host: OCRHost }>()
-const { frame, selecting, selectionTarget, text, busy, capturing, progress, phase, error, empty, select, commitSelection, cancelSelection, recognize, cancel } = useOCR(props.host)
+const { frame, selecting, selectionTarget, text, resultVersion, busy, capturing, progress, phase, error, empty, select, commitSelection, cancelSelection, recognize, cancel } = useOCR(props.host)
 const theme = useThemeVars()
 const colors = computed(() => ({ '--ocr-muted': theme.value.textColor3 }))
 onMounted(() => { void select() })
@@ -27,7 +27,7 @@ onMounted(() => { void select() })
       <p class="ocr-note">{{ t(phase) }} {{ progress }}%</p>
       <NProgress type="line" :percentage="progress" :show-indicator="false" />
     </div>
-    <OCRResult v-model:text="text" :busy="busy" :empty="empty" />
+    <OCRResult v-model:text="text" :result-version="resultVersion" :busy="busy" :empty="empty" />
     <ScreenSelection v-if="selecting && frame && selectionTarget" :target="selectionTarget" :frame="frame" @select="commitSelection" @cancel="cancelSelection" />
   </div>
 </template>

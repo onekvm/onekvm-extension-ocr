@@ -12,6 +12,7 @@ export function useOCR(host: OCRHost) {
   const selectionTarget = shallowRef<HTMLElement | null>(null)
   let selection: FrameSelectionSession | undefined
   const text = shallowRef('')
+  const resultVersion = shallowRef(0)
   const busy = shallowRef(false)
   const capturing = shallowRef(false)
   const progress = shallowRef(0)
@@ -79,6 +80,7 @@ export function useOCR(host: OCRHost) {
       if (current !== generation) return
       text.value = result
       empty.value = !result
+      resultVersion.value++
     } catch {
       if (current !== generation) return
       error.value = t('failed')
@@ -92,5 +94,5 @@ export function useOCR(host: OCRHost) {
     cancel()
     if (frame.value) URL.revokeObjectURL(frame.value.url)
   })
-  return { frame, selecting, selectionTarget, text, busy, capturing, progress, phase, error, empty, select, commitSelection, cancelSelection, recognize, cancel }
+  return { frame, selecting, selectionTarget, text, resultVersion, busy, capturing, progress, phase, error, empty, select, commitSelection, cancelSelection, recognize, cancel }
 }
