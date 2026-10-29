@@ -4,7 +4,6 @@
 .onekvm-ocr .ocr-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .onekvm-ocr .ocr-result { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .onekvm-ocr .ocr-result label { font-size: 13px; font-weight: 500; }
-.onekvm-ocr .ocr-privacy { padding-top: 4px; border-top: 1px solid var(--ocr-border); }
 .ocr-screen { position: absolute; z-index: 3; container-type: size; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: auto; outline: none; }
 .ocr-screen .ocr-preview { position: relative; width: min(100cqw, calc(100cqh * var(--ocr-aspect))); max-width: 100%; aspect-ratio: var(--ocr-aspect); overflow: hidden; cursor: crosshair; touch-action: none; user-select: none; line-height: 0; }
 .ocr-screen .ocr-preview:focus-visible { outline: 2px solid var(--ocr-primary); outline-offset: -2px; }

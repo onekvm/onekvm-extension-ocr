@@ -10,7 +10,7 @@ import { t } from './i18n'
 const props = defineProps<{ host: OCRHost }>()
 const { frame, selecting, selectionTarget, text, busy, capturing, progress, phase, error, empty, select, commitSelection, cancelSelection, recognize, cancel } = useOCR(props.host)
 const theme = useThemeVars()
-const colors = computed(() => ({ '--ocr-muted': theme.value.textColor3, '--ocr-border': theme.value.borderColor }))
+const colors = computed(() => ({ '--ocr-muted': theme.value.textColor3 }))
 onMounted(() => { void select() })
 </script>
 
@@ -28,7 +28,6 @@ onMounted(() => { void select() })
       <NProgress type="line" :percentage="progress" :show-indicator="false" />
     </div>
     <OCRResult v-model:text="text" :busy="busy" :empty="empty" />
-    <p class="ocr-note ocr-privacy">{{ t('local') }}</p>
     <ScreenSelection v-if="selecting && frame && selectionTarget" :target="selectionTarget" :frame="frame" @select="commitSelection" @cancel="cancelSelection" />
   </div>
 </template>
