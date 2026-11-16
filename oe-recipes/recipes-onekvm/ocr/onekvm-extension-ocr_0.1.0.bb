@@ -11,15 +11,18 @@ ONEKVM_COMPONENT_SRCREV ??= ""
 SRC_URI = "${@'' if d.getVar('EXTERNALSRC') else d.getVar('ONEKVM_COMPONENT_GIT_URI')}"
 SRCREV = "${ONEKVM_COMPONENT_SRCREV}"
 
-inherit onekvm-extension
+inherit onekvm-extension onekvm-web
 
 ONEKVM_EXTENSION_ID = "ocr"
 ONEKVM_EXTENSION_API_VERSION = "2"
 ONEKVM_EXTENSION_MANIFEST_TEMPLATE = "${S}/manifest.json.in"
 
-do_compile[noexec] = "1"
+ONEKVM_WEB_SCRIPT = "build"
+do_compile() {
+    onekvm_web_build
+}
 do_install() {
-    oe_runmake -C ${S} install DESTDIR=${D} PREFIX=${ONEKVM_EXTENSION_ROOT} VERSION=${PV} ARCH=${TARGET_ARCH}
+    oe_runmake -C ${S} install WEB_DIST=${ONEKVM_WEB_BUILD_DIR}/web/dist DESTDIR=${D} PREFIX=${ONEKVM_EXTENSION_ROOT} VERSION=${PV} ARCH=${TARGET_ARCH}
 }
 
 RDEPENDS:${PN} += "onekvm-extension-host (>= 0.1.0-r36) onekvm-core (>= 0.1.0-r115) onekvm-ui (>= 0.2.0-r73)"

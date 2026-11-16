@@ -30,7 +30,7 @@ npm test
 
 框选回归应包含快速拖动、没有中间移动事件、拖出图片后松手、指针捕获丢失、反向框选与触摸；每次有效松手只启动一次识别。取消或窗口失焦后不得提交残留选区，并应允许立即重新框选。图片解码前后，选区尺寸应保持一致。
 
-`web/dist/` 随源码发布；Vue 和 Naive UI 由宿主提供。运行时依赖 ONNX Runtime Web 1.20.1 和 OpenCV.js 4.9.0，随包提供 PP-OCRv4 mobile 检测、识别模型及字典。检测使用像素阈值 0.3、文字框平均得分 0.6，识别结果保留平均置信度至少 0.75 的文字行；不按字符类型或长度删除中文单字、数字及代码标点。更换模型时需一起核对输入预处理、字典、CTC 输出及置信度，实测纯图标和中英文回归。
+`web/dist/` 由 `npm run build` 生成，不提交，OE 配方从源码构建；Vue 和 Naive UI 由宿主提供。运行时依赖 ONNX Runtime Web 1.20.1 和 OpenCV.js 4.9.0，随包提供 PP-OCRv4 mobile 检测、识别模型及字典。检测使用像素阈值 0.3、文字框平均得分 0.6，识别结果保留平均置信度至少 0.75 的文字行；不按字符类型或长度删除中文单字、数字及代码标点。更换模型时需一起核对输入预处理、字典、CTC 输出及置信度，实测纯图标和中英文回归。
 
 从 `onekvm-distro` 调试打包，不修改组件锁或配方固定版本：
 
@@ -43,4 +43,4 @@ ONEKVM_DEBUG_WORKTREES=onekvm-ui,onekvm-extension-ocr \
 
 ## License
 
-GPL-3.0-only。运行时库及模型分别使用 MIT 和 Apache-2.0，见 `THIRD_PARTY_NOTICES.md` 及 `web/dist/licenses/`。
+GPL-3.0-only。运行时库及模型分别使用 MIT 和 Apache-2.0，见 `THIRD_PARTY_NOTICES.md` 及构建生成的 `web/dist/licenses/`。
